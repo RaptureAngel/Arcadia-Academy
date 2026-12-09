@@ -1,6 +1,6 @@
 [package]
 name = "arcadia-academy"
-version = "0.1.0"
+version = "0.1.1"
 description = "Arcadia Academy desktop application"
 authors = ["Arcadia Academy"]
 edition = "2021"
