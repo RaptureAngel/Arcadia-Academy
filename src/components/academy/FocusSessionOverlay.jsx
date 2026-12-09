@@ -68,15 +68,17 @@ function FocusSessionOverlay({
         aria-modal="true"
         aria-labelledby="focus-session-title"
       >
-        <div className="focusSessionContent">
+        <div className={`focusSessionContent focusSessionContent--${step}`}>
           {step === "active" && (
             <>
-              <p className="panelLabel">
-                {getActivityVerb(project.projectType)} · {subject.name}
-              </p>
-              <h2 id="focus-session-title">{project.title}</h2>
+              <div className="focusSessionHeader">
+                <p className="panelLabel">
+                  {getActivityVerb(project.projectType)} · {subject.name}
+                </p>
+                <h2 id="focus-session-title">{project.title}</h2>
 
-              <div className="focusSessionTimer">{formatTimer(elapsedSeconds)}</div>
+                <div className="focusSessionTimer">{formatTimer(elapsedSeconds)}</div>
+              </div>
 
               <ProjectNotesEditor
                 notes={project.notes}
@@ -123,17 +125,21 @@ function FocusSessionOverlay({
 
           {step === "ending" && (
             <>
-              <p className="panelLabel">End Session · {project.title}</p>
-              <h2 id="focus-session-title">How did it go?</h2>
+              <div className="focusSessionHeader">
+                <p className="panelLabel">End Session · {project.title}</p>
+                <h2 id="focus-session-title">How did it go?</h2>
+              </div>
 
-              <SessionEndForm
-                project={project}
-                focusedSeconds={elapsedSeconds}
-                onSubmit={handleEndFormSubmit}
-                onCancel={() => setStep("active")}
-              />
+              <div className="focusSessionEndingBody">
+                <SessionEndForm
+                  project={project}
+                  focusedSeconds={elapsedSeconds}
+                  onSubmit={handleEndFormSubmit}
+                  onCancel={() => setStep("active")}
+                />
 
-              {error && <p className="academyFormNotice academyFormNotice--error">{error}</p>}
+                {error && <p className="academyFormNotice academyFormNotice--error">{error}</p>}
+              </div>
             </>
           )}
 

@@ -1016,9 +1016,11 @@
 .focusSessionPanel {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(340px, 5fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 0;
   width: min(1240px, 92vw);
   height: min(860px, 90vh);
+  max-height: calc(100dvh - 44px);
   overflow: hidden;
   border: 1px solid var(--academy-border);
   border-radius: var(--academy-radius-panel);
@@ -1037,6 +1039,53 @@
   gap: 14px;
   padding: 26px;
   overflow: auto;
+  min-height: 0;
+}
+
+.focusSessionContent--active {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  overflow: hidden;
+}
+
+.focusSessionHeader {
+  min-width: 0;
+}
+
+.focusSessionHeader h2 {
+  margin: 4px 0 0;
+}
+
+.focusSessionContent--active > .projectNotesEditor {
+  min-height: 0;
+}
+
+.focusSessionContent--active > .focusSessionDiscardConfirm {
+  min-width: 0;
+}
+
+.focusSessionContent--ending {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.focusSessionEndingBody {
+  min-height: 0;
+  overflow: auto;
+}
+
+.focusSessionEndingBody .sessionEndForm {
+  min-height: 100%;
+  align-content: start;
+}
+
+.focusSessionEndingBody .sessionEndForm .academyFormActions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding: 8px 0;
+  background: var(--academy-surface);
 }
 
 .focusSessionContent h2 {
@@ -1123,6 +1172,7 @@
 .focusSessionVisual {
   display: grid;
   place-items: center;
+  min-height: 0;
   background: var(--academy-sage-bg);
 }
 
@@ -1146,9 +1196,10 @@
 @media (max-width: 960px), (max-height: 640px) {
   .focusSessionPanel {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(180px, 36vh) minmax(0, 1fr);
+    grid-template-rows: minmax(120px, min(28vh, 220px)) minmax(0, 1fr);
     width: min(560px, 96vw);
     height: min(92vh, 760px);
+    max-height: calc(100dvh - 44px);
   }
 
   .focusSessionVisual {
@@ -1166,6 +1217,13 @@
      before the panel falls back to scrolling. */
   .focusSessionContent .projectNotesEditor textarea {
     min-height: 120px;
+  }
+}
+
+@media (max-height: 640px) {
+  .focusSessionContent .projectNotesEditor textarea {
+    min-height: 0;
+    resize: none;
   }
 }
 
